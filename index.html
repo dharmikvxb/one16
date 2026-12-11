@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LinkedIn Job URL Builder</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+header {
+    background: #fff;
+    padding: 20px 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+header h2 {
+    margin: 0 0 6px;
+}
+
+header p {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.sidebar {
+    width: 290px;
+    min-width: 290px;
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    height: fit-content;
+    position: sticky;
+    top: 15px;
+}
+
+.sidebar h3 {
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 14px 0 6px;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+}
+
+select[multiple] {
+    height: 95px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.checkbox input {
+    margin: 0;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.stat small {
+    color: #777;
+}
+
+.stat strong {
+    display: block;
+    margin-top: 7px;
+    font-size: 18px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    border: 1px solid #ddd;
+    background: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #0a66c2;
+    color: white;
+    border-color: #0a66c2;
+}
+
+.section-title {
+    margin: 20px 0 12px;
+}
+
+.location {
+    background: white;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #e5e5e5;
+}
+
+.location-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.location-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+button, a.action {
+    cursor: pointer;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 5px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.open {
+    background: #0a66c2;
+    color: white;
+}
+
+.copy {
+    background: #e8edf3;
+    color: #222;
+}
+
+.url {
+    margin-top: 12px;
+    padding: 10px;
+    background: #f4f6f9;
+    border-radius: 5px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    color: #444;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    color: #888;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+@media(max-width: 850px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        position: static;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>LinkedIn Job URL Builder</h2>
+    <p>Configure filters and automatically generate search URLs for all locations.</p>
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h3>Search Filters</h3>
+
+        <label>Keywords</label>
+        <input type="text" id="keyword" value='"data engineer"'>
+
+        <label>India Workplace</label>
+        <select id="localRemote" multiple>
+            <option value="1">On-site</option>
+            <option value="2">Remote</option>
+            <option value="3">Hybrid</option>
+        </select>
+
+        <label>International Workplace</label>
+        <select id="abroadRemote" multiple>
+            <option value="1">On-site</option>
+            <option value="2" selected>Remote</option>
+            <option value="3">Hybrid</option>
+        </select>
+
+        <label>Experience</label>
+        <select id="experience" multiple>
+            <option value="1">Internship</option>
+            <option value="2" selected>Entry level</option>
+            <option value="3">Associate</option>
+            <option value="4">Mid-Senior level</option>
+            <option value="5">Director</option>
+            <option value="6">Executive</option>
+        </select>
+
+        <label>Job Type</label>
+        <select id="jobType" multiple>
+            <option value="F">Full-time</option>
+            <option value="P">Part-time</option>
+            <option value="C">Contract</option>
+            <option value="T">Temporary</option>
+            <option value="I">Internship</option>
+        </select>
+
+        <label>Posted Within</label>
+        <select id="posted">
+            <option value="">Any time</option>
+            <option value="r3600">Last 1 hour</option>
+            <option value="r14400">Last 4 hours</option>
+            <option value="r28800">Last 8 hours</option>
+            <option value="r43200">Last 12 hours</option>
+            <option value="r86400" selected>Last 24 hours</option>
+            <option value="r172800">Last 2 days</option>
+            <option value="r259200">Last 3 days</option>
+            <option value="r604800">Last 7 days</option>
+            <option value="r1209600">Last 14 days</option>
+            <option value="r2592000">Last 30 days</option>
+        </select>
+
+        <label>Sort By</label>
+        <select id="sort">
+            <option value="DD" selected>Newest first</option>
+            <option value="R">Most relevant</option>
+        </select>
+
+        <div class="checkbox">
+            <input type="checkbox" id="easyApply" checked>
+            <label for="easyApply" style="margin:0">Easy Apply</label>
+        </div>
+
+        <div class="checkbox">
+            <input type="checkbox" id="under10" checked>
+            <label for="under10" style="margin:0">Fewer than 10 applicants</label>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="content">
+
+        <div class="stats">
+            <div class="stat">
+                <small>Total Locations</small>
+                <strong id="totalCount">24</strong>
+            </div>
+
+            <div class="stat">
+                <small>India</small>
+                <strong id="indiaCount">2</strong>
+            </div>
+
+            <div class="stat">
+                <small>International</small>
+                <strong id="abroadCount">22</strong>
+            </div>
+
+            <div class="stat">
+                <small>Active Keyword</small>
+                <strong id="keywordDisplay">data engineer</strong>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="india">India</button>
+            <button class="tab" data-tab="abroad">International</button>
+            <button class="tab" data-tab="all">All Locations</button>
+        </div>
+
+        <div id="results"></div>
+
+        <footer>
+            LinkedIn Job Search URL Builder | Static HTML, CSS and JavaScript
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+// ============================ LOCATIONS ============================
+
+const LOCAL_CITIES = {
+    "Ahmedabad, Gujarat, India": "104990346",
+    "Gandhinagar, Gujarat, India": "108808804"
+};
+
+const ABROAD_CITIES = {
+    "New York City Metropolitan Area": "90000070",
+    "San Francisco Bay Area": "90000084",
+    "London, United Kingdom": "102257491",
+    "Toronto, Ontario, Canada": "100025096",
+    "Vancouver, British Columbia, Canada": "103366113",
+    "Sydney, New South Wales, Australia": "104769905",
+    "Melbourne, Victoria, Australia": "100992797",
+    "Berlin, Germany": "103035651",
+    "Munich, Bavaria, Germany": "100477049",
+    "Paris, Île-de-France, France": "106383538",
+    "Lyon, Auvergne-Rhône-Alpes, France": "103815258",
+    "Tokyo, Japan": "103925994",
+    "Osaka, Japan": "106529924",
+    "São Paulo, Brazil": "105871508",
+    "Rio de Janeiro, Brazil": "103658898",
+    "Amsterdam, North Holland, Netherlands": "102011674",
+    "Dublin, County Dublin, Ireland": "105178154",
+    "Zurich, Switzerland": "102436504",
+    "Stockholm, Stockholm County, Sweden": "100907646",
+    "Warsaw, Mazowieckie, Poland": "105076658",
+    "Madrid, Community of Madrid, Spain": "100994331",
+    "Singapore": "102454443"
+};
+
+
+// ============================ STATE ============================
+
+let activeTab = "india";
+
+
+// ============================ HELPERS ============================
+
+function selectedValues(id) {
+    return [...document.getElementById(id).selectedOptions]
+        .map(option => option.value);
+}
+
+
+function buildURL(city, geoId, remoteStatus) {
+
+    const params = new URLSearchParams();
+
+    const keyword = document.getElementById("keyword").value.trim();
+    const experience = selectedValues("experience");
+    const jobType = selectedValues("jobType");
+
+    const posted = document.getElementById("posted").value;
+    const sort = document.getElementById("sort").value;
+
+    const easyApply = document.getElementById("easyApply").checked;
+    const under10 = document.getElementById("under10").checked;
+
+    if (keyword) params.set("keywords", keyword);
+
+    params.set("location", city);
+    params.set("geoId", geoId);
+
+    if (remoteStatus.length)
+        params.set("f_WT", remoteStatus.join(","));
+
+    if (experience.length)
+        params.set("f_E", experience.join(","));
+
+    if (jobType.length)
+        params.set("f_JT", jobType.join(","));
+
+    if (posted)
+        params.set("f_TPR", posted);
+
+    if (easyApply)
+        params.set("f_AL", "true");
+
+    if (under10)
+        params.set("f_EA", "true");
+
+    if (sort)
+        params.set("sortBy", sort);
+
+    return "https://www.linkedin.com/jobs/search/?" + params.toString();
+}
+
+
+// ============================ LOCATION DISPLAY ============================
+
+function showLocations(cities, remoteStatus) {
+
+    let html = "";
+
+    for (const [city, geoId] of Object.entries(cities)) {
+
+        const url = buildURL(city, geoId, remoteStatus);
+
+        const safeURL = escapeHTML(url);
+        const safeCity = escapeHTML(city);
+
+        html += `
+            <div class="location">
+
+                <div class="location-top">
+
+                    <div class="location-name">${safeCity}</div>
+
+                    <div class="actions">
+
+                        <a class="action open"
+                           href="${safeURL}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                           Open
+                        </a>
+
+                        <button class="copy"
+                            onclick="copyURL(this)"
+                            data-url="${safeURL}">
+                            Copy URL
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="url">${safeURL}</div>
+
+            </div>
+        `;
+    }
+
+    return html;
+}
+
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+
+// ============================ COPY URL ============================
+
+async function copyURL(button) {
+
+    const url = button.dataset.url;
+
+    try {
+        await navigator.clipboard.writeText(url);
+        button.textContent = "Copied!";
+    } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+        button.textContent = "Copied!";
+    }
+
+    setTimeout(() => {
+        button.textContent = "Copy URL";
+    }, 1500);
+}
+
+
+// ============================ RENDER ============================
+
+function render() {
+
+    const results = document.getElementById("results");
+
+    const localRemote = selectedValues("localRemote");
+    const abroadRemote = selectedValues("abroadRemote");
+
+    let html = "";
+
+    if (activeTab === "india" || activeTab === "all") {
+
+        html += `<h3 class="section-title">India Locations</h3>`;
+
+        html += showLocations(LOCAL_CITIES, localRemote);
+    }
+
+    if (activeTab === "abroad" || activeTab === "all") {
+
+        html += `<h3 class="section-title">International Locations</h3>`;
+
+        html += showLocations(ABROAD_CITIES, abroadRemote);
+    }
+
+    results.innerHTML = html;
+
+    document.getElementById("totalCount").textContent =
+        Object.keys(LOCAL_CITIES).length + Object.keys(ABROAD_CITIES).length;
+
+    document.getElementById("indiaCount").textContent =
+        Object.keys(LOCAL_CITIES).length;
+
+    document.getElementById("abroadCount").textContent =
+        Object.keys(ABROAD_CITIES).length;
+
+    document.getElementById("keywordDisplay").textContent =
+        document.getElementById("keyword").value || "Any";
+}
+
+
+// ============================ EVENT LISTENERS ============================
+
+// Automatically regenerate URLs when any filter changes.
+
+document.querySelectorAll("input, select").forEach(element => {
+    element.addEventListener("input", render);
+    element.addEventListener("change", render);
+});
+
+
+// Tab switching
+
+document.querySelectorAll(".tab").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        activeTab = button.dataset.tab;
+
+        document.querySelectorAll(".tab").forEach(tab => {
+            tab.classList.toggle("active", tab === button);
+        });
+
+        render();
+    });
+});
+
+
+// Initial render
+
+render();
+
+</script>
+
+</body>
+</html>
