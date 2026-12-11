@@ -3,169 +3,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LI Search Console</title>
+<title>LinkedIn Job Search</title>
 <style>
-:root{
-  --bg:#090d14;--panel:#111925;--panel2:#0d141e;--line:#243246;
-  --text:#e7edf5;--muted:#8291a5;--accent:#69a7ff;--green:#57d6a0;
-  --amber:#e8bd68;--red:#ed8585;--radius:12px;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 "Segoe UI",Arial,sans-serif}
-header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#0c121c}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{width:30px;height:30px;border:1px solid #4774aa;border-radius:8px;display:grid;place-items:center;color:var(--accent);font-weight:800}
-h1{font-size:15px;letter-spacing:1.5px;margin:0;font-weight:700}
-.sub{color:var(--muted);font-size:10px;letter-spacing:1.3px;margin-top:2px}
-.header-right{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block}
-.layout{max-width:1540px;margin:auto;padding:20px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
-.sidebar{padding:16px;height:max-content;position:sticky;top:14px}
-.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.panel-head h2{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin:0;color:#b9c9dc}
-.kicker{color:var(--muted);font-size:10px;letter-spacing:1px}
-label{display:block;color:#aab8ca;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin:13px 0 6px}
-input[type=text],select{width:100%;background:var(--panel2);border:1px solid #2b3b50;color:var(--text);padding:10px 11px;border-radius:7px;outline:none;font:inherit}
-input:focus,select:focus{border-color:var(--accent)}
-select[multiple]{height:86px;padding:5px}
-select option{padding:4px}
-.hint{color:#718198;font-size:10px;margin-top:5px}
-details{border-top:1px solid var(--line);margin-top:15px;padding-top:11px}
-summary{cursor:pointer;list-style:none;color:#b8c8dc;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;display:flex;justify-content:space-between}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"＋";color:var(--accent)}
-details[open] summary:after{content:"－"}
-.checks{display:grid;gap:9px;margin-top:12px}
-.check{display:flex;align-items:center;gap:8px;color:#c3cfdd;font-size:11px}
-.check input{accent-color:var(--accent);margin:0}
-.btn{border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:#172334;color:var(--text);cursor:pointer;font:inherit;font-size:11px}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:#1d4e83;border-color:#2d6eae;color:white}
-.btn.quiet{background:transparent;color:var(--muted)}
-.btn.small{padding:7px 9px}
-.content{min-width:0}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.metric{padding:13px 15px}
-.metric span{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.metric strong{display:block;font-size:21px;margin-top:5px;font-weight:650}
-.metric small{font-size:10px;color:var(--muted)}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin-bottom:12px}
-.tabs{display:flex;gap:5px;flex-wrap:wrap}
-.tab{background:transparent;color:var(--muted);border:1px solid transparent;padding:8px 13px;border-radius:7px;cursor:pointer;font:inherit;font-size:11px}
-.tab.active{background:#1b2c41;color:#dcecff;border-color:#36577c}
-.toolbar-right{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:10px}
-.section-label{display:flex;justify-content:space-between;align-items:center;margin:17px 2px 9px}
-.section-label h3{margin:0;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#b9c9dc}
-.section-label span{color:var(--muted);font-size:10px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.location{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
-.loc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.loc-name{font-weight:600;font-size:12px;color:#e3ebf5}
-.loc-meta{font-size:9px;color:var(--muted);margin-top:4px;letter-spacing:.5px}
-.loc-actions{display:flex;gap:6px;flex-shrink:0}
-.url{margin-top:10px;padding:8px;background:#0b111a;border:1px solid #1d2b3c;border-radius:6px;color:#8192a8;font-size:9px;line-height:1.5;overflow-wrap:anywhere;max-height:42px;overflow:hidden}
-.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
-footer{padding:15px 2px;color:#596a80;font-size:9px;letter-spacing:.8px;display:flex;justify-content:space-between}
-.badge{padding:3px 6px;border-radius:4px;background:#142b25;color:var(--green);font-size:9px;letter-spacing:.7px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static}.cards{grid-template-columns:1fr}}
-@media(max-width:560px){header{padding:0 14px}.layout{padding:12px}.metrics{grid-template-columns:repeat(2,1fr)}.toolbar{align-items:flex-start;flex-direction:column}.header-right{display:none}.loc-top{flex-direction:column}.loc-actions{width:100%}.loc-actions .btn{flex:1}}
+body{margin:0;background:#111;color:#eee;font:14px Arial,sans-serif}
+header{padding:18px 22px;border-bottom:1px solid #303030;background:#181818}
+h1{font-size:20px;margin:0}
+main{max-width:1300px;margin:22px auto;padding:0 18px}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:14px;background:#1b1b1b;border:1px solid #333;border-radius:8px;padding:16px}
+.field label{display:block;color:#bbb;font-size:12px;margin-bottom:7px}
+input[type=text],select{width:100%;background:#101010;color:#eee;border:1px solid #444;border-radius:5px;padding:9px;font:inherit}
+select[multiple]{height:105px;padding:5px}
+select option{padding:5px}
+input[type=checkbox]{accent-color:#5795e8}
+.multi{display:flex;flex-wrap:wrap;gap:6px}
+.multi label{display:flex;align-items:center;gap:6px;background:#101010;border:1px solid #444;border-radius:5px;padding:7px 8px;color:#ddd;font-size:12px;cursor:pointer}
+.multi label:has(input:checked){background:#203b59;border-color:#5795e8}
+.multi input{margin:0}
+.checks{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px;color:#ccc}
+.checks label{display:flex;gap:7px;align-items:center}
+button,.action{background:#292929;color:#eee;border:1px solid #4a4a4a;border-radius:5px;padding:8px 11px;text-decoration:none;cursor:pointer;font:inherit;font-size:12px}
+button:hover,.action:hover{background:#383838}
+.primary{background:#245b9b;border-color:#3678c4}
+.primary:hover{background:#2d6eb8}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tab.active{background:#245b9b;border-color:#3678c4}
+.count{color:#999;font-size:12px}
+h2{font-size:15px;font-weight:600;margin:18px 0 10px}
+.locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.location{background:#1b1b1b;border:1px solid #333;border-radius:7px;padding:12px}
+.loc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.loc-name{font-weight:600}
+.actions{display:flex;gap:6px;flex-shrink:0}
+.url{color:#999;font-size:11px;overflow-wrap:anywhere;background:#111;padding:8px;border-radius:4px;margin-top:9px;max-height:42px;overflow:hidden}
+.empty{padding:20px;color:#999}
+@media(max-width:850px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.filters,.locations{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}.loc-top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions>*{flex:1;text-align:center}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <div class="mark">LI</div>
-    <div><h1>SEARCH CONSOLE</h1><div class="sub">PERSONAL JOB DISCOVERY // BUILD 01</div></div>
+<header><h1>LinkedIn Job Search</h1></header>
+<main>
+  <section class="filters">
+    <div class="field">
+      <label for="keyword">Keywords</label>
+      <input id="keyword" type="text" value='"data engineer"'>
+    </div>
+    <div class="field">
+      <label>India workplace — select multiple</label>
+      <div class="multi" id="localRemote">
+        <label><input type="checkbox" value="1"> On-site</label>
+        <label><input type="checkbox" value="2"> Remote</label>
+        <label><input type="checkbox" value="3"> Hybrid</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>International workplace — select multiple</label>
+      <div class="multi" id="abroadRemote">
+        <label><input type="checkbox" value="1"> On-site</label>
+        <label><input type="checkbox" value="2" checked> Remote</label>
+        <label><input type="checkbox" value="3"> Hybrid</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Experience — select multiple</label>
+      <div class="multi" id="experience">
+        <label><input type="checkbox" value="1"> Internship</label>
+        <label><input type="checkbox" value="2" checked> Entry level</label>
+        <label><input type="checkbox" value="3"> Associate</label>
+        <label><input type="checkbox" value="4"> Mid-Senior level</label>
+        <label><input type="checkbox" value="5"> Director</label>
+        <label><input type="checkbox" value="6"> Executive</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>Job type — select multiple</label>
+      <div class="multi" id="jobType">
+        <label><input type="checkbox" value="F"> Full-time</label>
+        <label><input type="checkbox" value="P"> Part-time</label>
+        <label><input type="checkbox" value="C"> Contract</label>
+        <label><input type="checkbox" value="T"> Temporary</label>
+        <label><input type="checkbox" value="I"> Internship</label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="posted">Posted within</label>
+      <select id="posted">
+        <option value="">Any time</option><option value="r3600">Last 1 hour</option>
+        <option value="r14400">Last 4 hours</option><option value="r28800">Last 8 hours</option>
+        <option value="r43200">Last 12 hours</option><option value="r86400" selected>Last 24 hours</option>
+        <option value="r172800">Last 2 days</option><option value="r259200">Last 3 days</option>
+        <option value="r604800">Last 7 days</option><option value="r1209600">Last 14 days</option>
+        <option value="r2592000">Last 30 days</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sort">Sort by</label>
+      <select id="sort"><option value="DD" selected>Newest first</option><option value="R">Most relevant</option></select>
+    </div>
+    <div class="field" style="display:flex;align-items:end">
+      <button class="primary" id="reset" style="width:100%">Reset filters</button>
+    </div>
+  </section>
+
+  <div class="checks">
+    <label><input type="checkbox" id="easyApply" checked> Easy Apply</label>
+    <label><input type="checkbox" id="under10" checked> Fewer than 10 applicants</label>
   </div>
-  <div class="header-right"><span class="dot"></span> LOCAL SESSION <span style="color:#43546a">/</span> URL ENGINE READY</div>
-</header>
 
-<div class="layout">
-  <aside class="panel sidebar">
-    <div class="panel-head"><h2>01 / Query matrix</h2><span class="badge">EDITABLE</span></div>
-
-    <label for="keyword">Search string / Q</label>
-    <input id="keyword" type="text" value='"data engineer"' placeholder="Role, skill, phrase...">
-    <div class="hint">Use quotes for exact phrases. Leave blank for broad search.</div>
-
-    <label for="posted">Recency window / TPR</label>
-    <select id="posted">
-      <option value="">Any time</option>
-      <option value="r3600">01h</option><option value="r14400">04h</option>
-      <option value="r28800">08h</option><option value="r43200">12h</option>
-      <option value="r86400" selected>24h</option><option value="r172800">48h</option>
-      <option value="r259200">72h</option><option value="r604800">07d</option>
-      <option value="r1209600">14d</option><option value="r2592000">30d</option>
-    </select>
-
-    <details open>
-      <summary>02 / Geo work-mode matrix</summary>
-      <label for="localRemote">India / WT</label>
-      <select id="localRemote" multiple>
-        <option value="1">On-site</option><option value="2">Remote</option><option value="3">Hybrid</option>
-      </select>
-      <label for="abroadRemote">International / WT</label>
-      <select id="abroadRemote" multiple>
-        <option value="1">On-site</option><option value="2" selected>Remote</option><option value="3">Hybrid</option>
-      </select>
-      <div class="hint">WT = workplace type. Multi-select with Ctrl / Cmd.</div>
-    </details>
-
-    <details>
-      <summary>03 / Candidate profile</summary>
-      <label for="experience">Seniority / Exp</label>
-      <select id="experience" multiple>
-        <option value="1">Internship</option><option value="2" selected>Entry level</option>
-        <option value="3">Associate</option><option value="4">Mid-Senior</option>
-        <option value="5">Director</option><option value="6">Executive</option>
-      </select>
-      <label for="jobType">Employment / JT</label>
-      <select id="jobType" multiple>
-        <option value="F">Full-time</option><option value="P">Part-time</option>
-        <option value="C">Contract</option><option value="T">Temporary</option>
-        <option value="I">Internship</option>
-      </select>
-      <div class="hint">Exp = experience level · JT = job type.</div>
-    </details>
-
-    <details>
-      <summary>04 / Ranking & flags</summary>
-      <label for="sort">Sort vector</label>
-      <select id="sort"><option value="DD" selected>Newest first / DD</option><option value="R">Relevance / R</option></select>
-      <div class="checks">
-        <label class="check"><input type="checkbox" id="easyApply" checked> Easy Apply / AL</label>
-        <label class="check"><input type="checkbox" id="under10" checked> Low applicant count / EA</label>
-      </div>
-    </details>
-
-    <div style="display:flex;gap:7px;margin-top:17px">
-      <button class="btn primary" id="refresh" style="flex:1">Rebuild URLs ↻</button>
-      <button class="btn quiet" id="reset">Reset</button>
+  <div class="toolbar">
+    <div class="tabs">
+      <button class="tab active" data-tab="india">India</button>
+      <button class="tab" data-tab="abroad">International</button>
+      <button class="tab" data-tab="all">All locations</button>
     </div>
-  </aside>
+    <div class="count"><span id="shownCount">2</span> locations shown · <span id="totalCount">24</span> total</div>
+  </div>
 
-  <main class="content">
-    <div class="metrics">
-      <div class="panel metric"><span>Geo targets</span><strong id="totalCount">24</strong><small>ALL CONFIGURED</small></div>
-      <div class="panel metric"><span>Domestic</span><strong id="indiaCount">2</strong><small>INDIA / IN</small></div>
-      <div class="panel metric"><span>Cross-border</span><strong id="abroadCount">22</strong><small>INTERNATIONAL</small></div>
-      <div class="panel metric"><span>Active query</span><strong id="keywordDisplay" style="font-size:14px;overflow-wrap:anywhere">data engineer</strong><small>KEYWORD PAYLOAD</small></div>
-    </div>
-
-    <div class="panel toolbar">
-      <div class="tabs">
-        <button class="tab active" data-tab="india">IN / 02</button>
-        <button class="tab" data-tab="abroad">GLOBAL / 22</button>
-        <button class="tab" data-tab="all">ALL TARGETS / 24</button>
-      </div>
-      <div class="toolbar-right"><span class="dot"></span><span id="status">CONFIGURATION SYNCED</span></div>
-    </div>
-
-    <div id="results"></div>
-    <footer><span>LI SEARCH CONSOLE · PERSONAL CONFIGURATION</span><span>GENERATES SEARCH URLS ONLY · DOES NOT APPLY TO JOBS</span></footer>
-  </main>
-</div>
+  <div id="results"></div>
+</main>
 
 <script>
 const LOCAL_CITIES = {
@@ -201,7 +158,7 @@ const ABROAD_CITIES = {
 let activeTab = "india";
 
 function selectedValues(id) {
-  return Array.from(document.getElementById(id).selectedOptions).map(option => option.value);
+  return Array.from(document.querySelectorAll("#" + id + " input:checked")).map(input => input.value);
 }
 
 function buildURL(city, geoId, remoteStatus) {
@@ -232,25 +189,22 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function showLocations(cities, remoteStatus, groupName) {
+function showLocations(cities, remoteStatus) {
   let html = "";
   for (const [city, geoId] of Object.entries(cities)) {
     const url = buildURL(city, geoId, remoteStatus);
     const safeURL = escapeHTML(url);
     html += `
-      <article class="location">
+      <div class="location">
         <div class="loc-top">
-          <div>
-            <div class="loc-name">${escapeHTML(city)}</div>
-            <div class="loc-meta">GEOID ${geoId} · ${groupName} · LINKEDIN JOBS</div>
-          </div>
-          <div class="loc-actions">
-            <a class="btn primary small" href="${safeURL}" target="_blank" rel="noopener noreferrer">Open ↗</a>
-            <button class="btn small" data-copy="${safeURL}">Copy URL</button>
+          <div class="loc-name">${escapeHTML(city)}</div>
+          <div class="actions">
+            <a class="action primary" href="${safeURL}" target="_blank" rel="noopener noreferrer">Open</a>
+            <button data-copy="${safeURL}">Copy URL</button>
           </div>
         </div>
         <div class="url">${safeURL}</div>
-      </article>`;
+      </div>`;
   }
   return html;
 }
@@ -259,43 +213,42 @@ function render() {
   const localRemote = selectedValues("localRemote");
   const abroadRemote = selectedValues("abroadRemote");
   let html = "";
+  let shown = 0;
 
   if (activeTab === "india" || activeTab === "all") {
-    html += `<div class="section-label"><h3>Domestic targets / IN</h3><span>${Object.keys(LOCAL_CITIES).length} GEO RECORDS</span></div>`;
-    html += `<div class="cards">${showLocations(LOCAL_CITIES, localRemote, "IN")}</div>`;
+    html += "<h2>India</h2><div class='locations'>" + showLocations(LOCAL_CITIES, localRemote) + "</div>";
+    shown += Object.keys(LOCAL_CITIES).length;
   }
   if (activeTab === "abroad" || activeTab === "all") {
-    html += `<div class="section-label"><h3>International targets / X-BORDER</h3><span>${Object.keys(ABROAD_CITIES).length} GEO RECORDS</span></div>`;
-    html += `<div class="cards">${showLocations(ABROAD_CITIES, abroadRemote, "GLOBAL")}</div>`;
+    html += "<h2>International</h2><div class='locations'>" + showLocations(ABROAD_CITIES, abroadRemote) + "</div>";
+    shown += Object.keys(ABROAD_CITIES).length;
   }
 
-  document.getElementById("results").innerHTML = html || `<div class="empty">NO TARGETS IN CURRENT VIEW</div>`;
+  document.getElementById("results").innerHTML = html;
+  document.getElementById("shownCount").textContent = shown;
   document.getElementById("totalCount").textContent = Object.keys(LOCAL_CITIES).length + Object.keys(ABROAD_CITIES).length;
-  document.getElementById("indiaCount").textContent = Object.keys(LOCAL_CITIES).length;
-  document.getElementById("abroadCount").textContent = Object.keys(ABROAD_CITIES).length;
-  document.getElementById("keywordDisplay").textContent = document.getElementById("keyword").value.trim() || "ANY";
-  document.getElementById("status").textContent = "CONFIGURATION SYNCED · " + new Date().toLocaleTimeString();
 }
 
-async function copyText(text, button) {
+async function copyURL(button) {
+  const url = button.dataset.copy;
   try {
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(url);
   } catch (error) {
-    const field = document.createElement("textarea");
-    field.value = text;
-    document.body.appendChild(field);
-    field.select();
+    const temp = document.createElement("textarea");
+    temp.value = url;
+    document.body.appendChild(temp);
+    temp.select();
     document.execCommand("copy");
-    field.remove();
+    temp.remove();
   }
-  const oldText = button.textContent;
-  button.textContent = "COPIED ✓";
-  setTimeout(() => button.textContent = oldText, 1300);
+  const old = button.textContent;
+  button.textContent = "Copied";
+  setTimeout(() => button.textContent = old, 1200);
 }
 
 document.addEventListener("click", event => {
-  const copyButton = event.target.closest("[data-copy]");
-  if (copyButton) copyText(copyButton.dataset.copy, copyButton);
+  const button = event.target.closest("[data-copy]");
+  if (button) copyURL(button);
 });
 
 document.querySelectorAll("input, select").forEach(element => {
@@ -311,21 +264,20 @@ document.querySelectorAll(".tab").forEach(button => {
   });
 });
 
-document.getElementById("refresh").addEventListener("click", render);
-
 document.getElementById("reset").addEventListener("click", () => {
   document.getElementById("keyword").value = '"data engineer"';
   document.getElementById("posted").value = "r86400";
   document.getElementById("sort").value = "DD";
   document.getElementById("easyApply").checked = true;
   document.getElementById("under10").checked = true;
+
   ["localRemote","abroadRemote","experience","jobType"].forEach(id => {
-    const select = document.getElementById(id);
-    Array.from(select.options).forEach(option => {
-      option.selected = (id === "abroadRemote" && option.value === "2") ||
-                        (id === "experience" && option.value === "2");
+    document.querySelectorAll("#" + id + " input").forEach(input => {
+      input.checked = (id === "abroadRemote" && input.value === "2") ||
+                      (id === "experience" && input.value === "2");
     });
   });
+
   activeTab = "india";
   document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.tab === "india"));
   render();
